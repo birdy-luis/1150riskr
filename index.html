@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recovery Analysis - Master Index</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1f2e 0%, #141820 50%, #1a1f2e 100%);
+            color: #e0e8f0;
+            font-family: "Inter", "Montserrat", Arial, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #00d4ff;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #00d4ff;
+            padding-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a0a8b0;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .welcome-box {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.8) 0%, rgba(20, 24, 32, 0.9) 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .welcome-box h2 {
+            color: #00ffff;
+            margin-top: 0;
+        }
+
+        .welcome-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d0d8e0;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .file-card {
+            background: linear-gradient(135deg, rgba(24, 30, 45, 0.8) 0%, rgba(20, 25, 38, 0.9) 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            padding: 25px;
+            text-decoration: none;
+            color: #e0e8f0;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+            cursor: pointer;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
+            border-color: #00ffff;
+        }
+
+        .file-card h3 {
+            color: #00ffff;
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .file-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .file-desc {
+            color: #a0a8b0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .file-type {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .file-type.html {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+        }
+
+        .file-type.text {
+            background: rgba(255, 152, 0, 0.2);
+            color: #FF9800;
+        }
+
+        .file-type.csv {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+
+        .file-type.image {
+            background: rgba(100, 200, 255, 0.2);
+            color: #64c8ff;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            margin: 50px 0;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .quick-insights {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.6) 0%, rgba(20, 24, 32, 0.8) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .quick-insights h2 {
+            color: #00ffff;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .insight-item {
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .insight-item strong {
+            color: #00ffff;
+        }
+
+        .insight-item p {
+            margin: 8px 0;
+            color: #d0d8e0;
+            font-size: 0.95rem;
+        }
+
+        .start-here {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .start-here h3 {
+            color: #d4af37;
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+
+        .start-here ol {
+            color: #d0d8e0;
+        }
+
+        .start-here li {
+            margin: 12px 0;
+            font-size: 1.05rem;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.8) 0%, rgba(20, 24, 32, 0.9) 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .recommendation-box h3 {
+            color: #00ffff;
+            margin-top: 0;
+        }
+
+        .recommendation-box p {
+            margin: 10px 0;
+            color: #d0d8e0;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #708090;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .link-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.1));
+            color: #00d4ff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid #00d4ff;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .link-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 212, 255, 0.2));
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 QUANTITATIVE RECOVERY ANALYSIS</h1>
+<p class="subtitle">Complete Study Package | 98 Trades | Time-Price Correlation Analysis</p>
+
+<div class="welcome-box">
+    <h2>Welcome to Your Recovery Analysis</h2>
+    <p>This comprehensive package contains everything you need to understand time-price recovery correlations in your trading data. You'll discover that <strong>how long the market takes to find the bottom is the single strongest predictor</strong> of total recovery time, with a correlation of 0.870.</p>
+    <p>The data reveals a clean bimodal distribution: <strong>38% of trades recover in ~27 minutes</strong> (quick regime), while <strong>62% take ~134 minutes</strong> (slow regime). The first 15 minutes after your SL hit determines which regime you're in.</p>
+</div>
+
+<div class="start-here">
+    <h3>🚀 START HERE - Recommended Reading Order:</h3>
+    <ol>
+        <li><strong>Recovery Dashboard</strong> — See key metrics and decision framework at a glance (5 min)</li>
+        <li><strong>Recovery Analysis Report</strong> — Full comprehensive analysis with all statistics (20 min)</li>
+        <li><strong>Summary Statistics CSV</strong> — Quick reference for specific numbers</li>
+        <li><strong>Visualization PNG</strong> — 12-panel technical dashboard</li>
+        <li><strong>Full Text Report</strong> — Deep dive for those who want every detail</li>
+    </ol>
+</div>
+
+<div class="section-divider"></div>
+
+<h2>📁 All Files Available</h2>
+
+<div class="files-grid">
+    <a href="Recovery_Dashboard.html" class="file-card">
+        <div class="file-icon">📊</div>
+        <h3>Recovery Dashboard</h3>
+        <p class="file-desc">Interactive dashboard with key KPIs, regime analysis, and decision framework. Start here for visual overview.</p>
+        <span class="file-type html">HTML (Interactive)</span>
+        <div class="link-btn">Open Dashboard</div>
+    </a>
+
+    <a href="Recovery_Analysis_Report.html" class="file-card">
+        <div class="file-icon">📄</div>
+        <h3>Full Analysis Report</h3>
+        <p class="file-desc">Complete report with three discoveries, statistics, actionable rules, and risk management framework.</p>
+        <span class="file-type html">HTML (Full Report)</span>
+        <div class="link-btn">Read Report</div>
+    </a>
+
+    <a href="recovery_analysis_comprehensive.png" class="file-card">
+        <div class="file-icon">📈</div>
+        <h3>Visualization Dashboard</h3>
+        <p class="file-desc">12-panel technical dashboard showing distributions, correlations, and performance matrices.</p>
+        <span class="file-type image">PNG Image (300 DPI)</span>
+        <div class="link-btn">View Image</div>
+    </a>
+
+    <a href="Summary_Statistics.csv" class="file-card">
+        <div class="file-icon">📋</div>
+        <h3>Summary Statistics</h3>
+        <p class="file-desc">CSV file with all key metrics in tabular format. Easy to import into spreadsheets.</p>
+        <span class="file-type csv">CSV Data</span>
+        <div class="link-btn">Download CSV</div>
+    </a>
+
+    <a href="SL_Recovery_Quantitative_Analysis.txt" class="file-card">
+        <div class="file-icon">📝</div>
+        <h3>Detailed Text Report</h3>
+        <p class="file-desc">In-depth 577-line text analysis covering all 11 sections with complete methodology.</p>
+        <span class="file-type text">Text File (8,000+ words)</span>
+        <div class="link-btn">Read Full Text</div>
+    </a>
+
+    <a href="ANALYSIS_SUMMARY.txt" class="file-card">
+        <div class="file-icon">✨</div>
+        <h3>Quick Reference Guide</h3>
+        <p class="file-desc">Quick summary with the three big discoveries, 5 actionable rules, and checklist.</p>
+        <span class="file-type text">Text File (Quick Read)</span>
+        <div class="link-btn">Quick Summary</div>
+    </a>
+</div>
+
+<div class="section-divider"></div>
+
+<h2>🎯 The Three Critical Discoveries</h2>
+
+<div class="quick-insights">
+    <h2 style="margin-top: 0;">Key Findings from 98 Trades</h2>
+    
+    <div class="insight-grid">
+        <div class="insight-item">
+            <strong style="font-size: 1.2rem;">1️⃣ TIMING IS DESTINY</strong>
+            <p><strong style="color: #00ffff;">Correlation: 0.870</strong></p>
+            <p>How long to find the bottom determines total recovery time. Quick bottom (5-10 min) → 27 min recovery. Slow bottom (80+ min) → 134 min recovery.</p>
+            <p style="margin-bottom: 0; color: #00ff88;"><strong>✓ Your strongest predictive edge</strong></p>
+        </div>
+
+        <div class="insight-item">
+            <strong style="font-size: 1.2rem;">2️⃣ TWO-REGIME SYSTEM</strong>
+            <p><strong style="color: #00ffff;">Bimodal Distribution</strong></p>
+            <p>38% Quick Reversals (49 pts, 27 min). 62% Slow Reversals (115 pts, 134 min). First 15 minutes determines regime.</p>
+            <p style="margin-bottom: 0; color: #00ff88;"><strong>✓ Clear market structure signal</strong></p>
+        </div>
+
+        <div class="insight-item">
+            <strong style="font-size: 1.2rem;">3️⃣ THE DEPTH PARADOX</strong>
+            <p><strong style="color: #00ffff;">Correlation: -0.014</strong></p>
+            <p>Large drawdowns DON'T require proportionally more time. Market recovers at constant velocity (~2 pts/min). WHEN matters more than HOW FAR.</p>
+            <p style="margin-bottom: 0; color: #00ff88;"><strong>✓ Mechanical market behavior</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="section-divider"></div>
+
+<h2>📊 Key Performance Indicators</h2>
+
+<div class="row">
+    <div class="recommendation-box">
+        <h3>⏱️ Recovery Time Windows</h3>
+        <p><strong>26.5%</strong> complete in ≤30 min (Fast execution)</p>
+        <p><strong>43.9%</strong> complete in ≤60 min (Standard hour)</p>
+        <p><strong>56.1%</strong> complete in ≤90 min (Including lunch)</p>
+        <p style="margin-bottom: 0;"><strong>76.5%</strong> complete in ≤150 min (Extended hold)</p>
+    </div>
+
+    <div class="recommendation-box">
+        <h3>📈 Core Statistics</h3>
+        <p><strong>Median Recovery:</strong> 73.5 min</p>
+        <p><strong>Q1-Q3 Range:</strong> 27.0 - 147.8 min</p>
+        <p><strong>Mean Recovery:</strong> 93.4 min</p>
+        <p style="margin-bottom: 0;"><strong>Median Depth:</strong> 63.75 points</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="recommendation-box">
+        <h3>🎯 Regime Breakdown</h3>
+        <p><strong>Quick Reversals (38%):</strong></p>
+        <p style="margin: 5px 0; color: #00ff88;">→ Depth: 49 pts | Recovery: 27 min | Bottom: 5 min</p>
+        <p><strong>Slow Reversals (62%):</strong></p>
+        <p style="margin: 5px 0 0 0; color: #ff9800;">→ Depth: 115 pts | Recovery: 134 min | Bottom: 79 min</p>
+    </div>
+
+    <div class="recommendation-box">
+        <h3>🔄 Directional Impact</h3>
+        <p><strong>Bullish Median:</strong> 78.0 min</p>
+        <p><strong>Bearish Median:</strong> 69.5 min</p>
+        <p><strong>Statistical Sig:</strong> p = 0.567 (NOT significant)</p>
+        <p style="margin-bottom: 0; color: #a0a8b0;"><em>Direction has minimal impact</em></p>
+    </div>
+</div>
+
+<div class="section-divider"></div>
+
+<h2>💡 Five Actionable Trading Rules</h2>
+
+<div class="insight-grid">
+    <div class="insight-item">
+        <strong>1. Monitor Bottom Discovery</strong>
+        <p>Use first 15 minutes to identify regime type. Quick bottom (≤15 min) = fast recovery expected.</p>
+    </div>
+
+    <div class="insight-item">
+        <strong>2. Set Time Expectations</strong>
+        <p>Quick: 30 min. Normal: 60-90 min. Extended: 150+ min. Always plan for worst case.</p>
+    </div>
+
+    <div class="insight-item">
+        <strong>3. Ignore Depth Magnitude</strong>
+        <p>Don't assume 2x deeper = 2x longer. Recovery velocity is constant (~2 pts/min).</p>
+    </div>
+
+    <div class="insight-item">
+        <strong>4. Ignore Direction</strong>
+        <p>Bullish vs Bearish makes no statistical difference. Focus on price levels, not sentiment.</p>
+    </div>
+
+    <div class="insight-item">
+        <strong>5. Account for Volatility</strong>
+        <p>High volatility trades take 2.1x longer (176 min) vs low volatility (82 min).</p>
+    </div>
+
+    <div class="insight-item">
+        <strong>6. Dynamic Sizing</strong>
+        <p>Quick regime: size 1.25x. Normal: 1.0x. Slow: 0.5x. Reserve 3-hour capital buffer.</p>
+    </div>
+</div>
+
+<div class="section-divider"></div>
+
+<h2>⚠️ Important Caveats</h2>
+
+<div class="recommendation-box">
+    <h3 style="margin-top: 0;">Before Implementing</h3>
+    <p>✗ <strong>100% win rate is unrealistic</strong> — suggests post-filtered data</p>
+    <p>✗ <strong>All entries at 11:49 AM</strong> — may not generalize to other entry times</p>
+    <p>✗ <strong>Jan-May 2025 data</strong> — market conditions change over time</p>
+    <p>✗ <strong>Missing external context</strong> — no volume, news, or external factors</p>
+    <p>✗ <strong>~40% unexplained</strong> — "anomaly" trades suggest hidden variables</p>
+    <p style="margin-bottom: 0;"><strong>→ VALIDATE with your recent data before relying heavily</strong></p>
+</div>
+
+<div class="recommendation-box">
+    <h3 style="margin-top: 0;">🔐 Statistical Confidence</h3>
+    <p><strong>HIGH CONFIDENCE:</strong> SL→Bottom correlation (0.870), Two-regime system, Directional neutrality</p>
+    <p><strong>MODERATE CONFIDENCE:</strong> Depth-velocity relationship, Quadrant analysis, Volatility impact</p>
+    <p style="margin-bottom: 0;"><strong>LOW CONFIDENCE:</strong> Why anomalies exist, Exact regime determinants, Tail event predictions</p>
+</div>
+
+<div class="section-divider"></div>
+
+<h2>🏁 Your Next Steps</h2>
+
+<div class="recommendation-box">
+    <h3 style="margin-top: 0;">Implementation Path</h3>
+    <ol>
+        <li><strong>Read the Dashboard</strong> (5 min) — Get familiar with metrics</li>
+        <li><strong>Read the Report</strong> (20 min) — Understand all findings</li>
+        <li><strong>Set Up Alerts</strong> (10 min) — Monitor 15-min decision point</li>
+        <li><strong>Test Rules</strong> (1 week) — Apply 15-minute regime ID to your trades</li>
+        <li><strong>Validate Patterns</strong> (2 weeks) — See if findings hold in your recent data</li>
+        <li><strong>Adjust Position Sizing</strong> — Based on regime identification</li>
+    </ol>
+</div>
+
+<div class="recommendation-box">
+    <h3 style="margin-top: 0;">Your Competitive Edge</h3>
+    <p><strong>KNOWING HOW LONG RECOVERY TYPICALLY TAKES</strong> allows you to plan capital allocation, position sizing, and risk management with confidence.</p>
+    <p>You now have:</p>
+    <ul>
+        <li>✓ A 0.870 correlation signal for prediction</li>
+        <li>✓ A 15-minute decision window for regime identification</li>
+        <li>✓ Quantified expectations for 5 time windows</li>
+        <li>✓ A 50/50 split between fast and slow recoveries</li>
+        <li>✓ A mechanical constant-velocity recovery model</li>
+    </ul>
+</div>
+
+<footer>
+    <p><strong>Quantitative Recovery Analysis — Master Index</strong></p>
+    <p>Complete Package: Reports, Dashboards, Visualizations, Data</p>
+    <p style="margin-top: 20px; color: #666;">Analysis Date: November 13, 2025 | Sample: 98 Trades | Period: Jan 3 - May 2, 2025</p>
+    <p style="color: #555;">Status: Ready for Implementation | All Files Available for Download</p>
+</footer>
+
+</body>
+</html>

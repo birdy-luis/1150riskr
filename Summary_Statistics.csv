@@ -1,0 +1,31 @@
+Metric,Value
+Total Trades,98
+Win Rate,100.0%
+Median Recovery Time (min),73.5
+Mean Recovery Time (min),93.4
+Q1 Recovery Time (min),27.0
+Q3 Recovery Time (min),147.8
+Median Depth (points),63.75
+Mean Depth (points),89.82
+Max Depth (points),462.50
+Min Depth (points),20.25
+,
+Quick Reversals (≤15 min bottom),37 trades (37.8%)
+Slow Reversals (>15 min bottom),61 trades (62.2%)
+,
+Median Bullish Recovery (min),78.0
+Median Bearish Recovery (min),69.5
+,
+Trades Completed ≤30 min,26 trades (26.5%)
+Trades Completed ≤60 min,43 trades (43.9%)
+Trades Completed ≤90 min,55 trades (56.1%)
+Trades Completed ≤150 min,75 trades (76.5%)
+,
+Shallow+Fast Trades,38 trades (38.8%)
+Deep+Slow Trades,38 trades (38.8%)
+,
+SL→Bottom Time Correlation,0.870
+Depth-Velocity Correlation,-0.014
+,
+Low Vol Avg Recovery (min),82.1
+Med Vol Avg Recovery (min),175.6
